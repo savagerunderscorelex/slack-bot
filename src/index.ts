@@ -9,6 +9,11 @@ const app = new App({token: process.env.SLACK_BOT_TOKEN!, signingSecret: process
 
 // app.start() starts the slack bot, the remaining part is a variable that holds the network port on the computer
 (async () => {
+    app.event("member_joined_channel", async ({event, say}) => {
+        if(event.channel === process.env.CHANNEL_ID){
+            await say(`Welcome to Tir Chonaill, <@${event.user}>!`);
+        }
+    });
     await app.start(process.env.PORT || 3000);
 
     // Logs the fact that the bot is running into the terminal
