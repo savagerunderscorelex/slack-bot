@@ -1,1 +1,16 @@
 import {App } from "@slack/bolt";
+
+// Library that allows you to use .env files
+import {config} from "dotenv";
+
+config(); // Function that imports environment variables from .env file
+
+const app = new App({token: process.env.SLACK_BOT_TOKEN!, signingSecret: process.env.SLACK_SIGNING_SECRET!});
+
+// app.start() starts the slack bot, the remaining part is a variable that holds the network port on the computer
+(async () => {
+    await app.start(process.env.PORT || 3000);
+
+    // Logs the fact that the bot is running into the terminal
+    app.logger.info("Ms. Valentine is up!");
+})();
