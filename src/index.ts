@@ -20,6 +20,17 @@ const app = new App({token: process.env.SLACK_BOT_TOKEN!, signingSecret: process
 
         await respond(`You want to learn more about Tir Chonaill, sweetie? :D \n Look at the Mabinogi Wiki! (Warning, this leads to an external website): https://wiki.mabinogiworld.com/view/Tir_Chonaill`);
     });
+
+    app.message('Layshamonu is the best Milletian', async ({ message, say }) => {
+    if (
+        message.subtype === undefined ||
+        message.subtype === 'bot_message' ||
+        message.subtype === 'file_share' ||
+        message.subtype === 'thread_broadcast'
+    ) {
+        await say(`<@${message.user}> hunny, you found the secret message! Layshamonu IS the best Milletian!`);
+    }
+    });
     await app.start(process.env.PORT || 3000);
 
     // Logs the fact that the bot is running into the terminal
