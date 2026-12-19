@@ -11,3 +11,5 @@ Ms Valentine is a Slackbot I created for Hack Club's Advent event. She (as of pr
 ## Want to Test for Yourself?
 
 To try out Ms. Valentine's features, you can go to the public #tir-chonaill channel here: [#tir-chonaill](https://hackclub.enterprise.slack.com/archives/C0CUWNA3GTS)
+
+![Valentine in Action](valentine.png)
