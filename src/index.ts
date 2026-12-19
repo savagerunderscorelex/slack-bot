@@ -21,7 +21,7 @@ const app = new App({token: process.env.SLACK_BOT_TOKEN!, signingSecret: process
         await respond(`You want to learn more about Tir Chonaill, sweetie? :D \n Look at the Mabinogi Wiki! (Warning, this leads to an external website): https://wiki.mabinogiworld.com/view/Tir_Chonaill`);
     });
 
-    app.message('Layshamonu is the best Milletian', async ({ message, say }) => {
+    app.message('Layshamonu = best Milletian', async ({ message, say }) => {
     if (
         message.subtype === undefined ||
         message.subtype === 'bot_message' ||
